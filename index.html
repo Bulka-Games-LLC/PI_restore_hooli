@@ -1,127 +1,155 @@
 <!DOCTYPE html>
-<html lang="en-us">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity WebGL Player | PussyIsland</title>
-    <link rel="shortcut icon" href="TemplateData/favicon.ico">
-    <link rel="stylesheet" href="TemplateData/style.css">
-  </head>
-  <body style="margin: 0; overflow: hidden;">
-    <div id="unity-container" style="margin:0; width: 100%; height: 100%">
-      <canvas id="unity-canvas" width=auto height=auto tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pussy Island</title>
+  <script>document.documentElement.classList.toggle("is-embedded", window.self !== window.top);</script>
+  <link rel="stylesheet" href="TemplateData/style.css">
+</head>
+<body>
+  <div id="unity-container">
+    <div class="unity-wrapper">
+      <canvas id="unity-canvas"></canvas>
+      <div id="unity-loading" role="status" aria-live="polite">
+        <div class="loading-progress">
+          <div class="loading-labels">
+            <span id="loading-status">Loading</span>
+            <span id="loading-percent">0%</span>
+          </div>
+          <div id="loading-progressbar" class="loading-track" role="progressbar" aria-label="Game loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="loading-fill" class="loading-fill"></div>
+          </div>
         </div>
       </div>
-      <div id="unity-warning"> </div>
-      <!--<div id="unity-footer">
-        <div id="unity-webgl-logo"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">PussyIsland</div>
-      </div> -->
     </div>
-   <script src="aspect.js"></script><script src="TemplateData/aspect.js"></script>
-    <script>
+    <button id="unity-fullscreen-button" type="button" aria-label="Fullscreen" hidden></button>
+  </div>
+  <div class="canvas-web-footer-container">
+    <div class="canvas-web-footer-text">
+	<a class="canvas-web-footer-link" href="https://www.hooligapps.com/contact-us?game=Nudus&amp;report=1" target="_blank" rel="noreferrer">Contact us</a> |
 
-const balancyData = {};
-	  let gameInstance;
-      var container = document.querySelector("#unity-container");
-      var canvas = document.querySelector("#unity-canvas");
-      var loadingBar = document.querySelector("#unity-loading-bar");
-      var progressBarFull = document.querySelector("#unity-progress-bar-full");
-      //var fullscreenButton = document.querySelector("#unity-fullscreen-button");
-      var warningBanner = document.querySelector("#unity-warning");
+      	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/10AVjkU1Ozw-4peX0GzjBSkujWKr8W7F8/edit?usp=sharing&amp;ouid=114975435890089451958&amp;rtpof=true&amp;sd=true" target="_blank" rel="noreferrer">Customer Service</a> |
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
-      function unityShowBanner(msg, type) {
-        function updateBannerVisibility() {
-          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
-        }
-        var div = document.createElement('div');
-        div.innerHTML = msg;
-        warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
-        else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
-          setTimeout(function() {
-            warningBanner.removeChild(div);
-            updateBannerVisibility();
-          }, 5000);
-        }
-        updateBannerVisibility();
-      }
+	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/1a801dkCg1GrcGcXOBvXcLQH2l9dzwez9PO36q0SrypU/edit?usp=sharing" target="_blank" rel="noreferrer">Privacy Policy</a> |
 
-      var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/PI_restore_hooli.loader.js";
-      var config = {
-        dataUrl: buildUrl + "/PI_restore_hooli.data.unityweb",
-        frameworkUrl: buildUrl + "/PI_restore_hooli.framework.js.unityweb",
-        codeUrl: buildUrl + "/PI_restore_hooli.wasm.unityweb",
-        streamingAssetsUrl: "StreamingAssets",
-        companyName: "Bulkagames",
-        productName: "PussyIsland",
-        productVersion: "4.2.0",
-        showBanner: unityShowBanner,
-      };
+	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/10AVjkU1Ozw-4peX0GzjBSkujWKr8W7F8/edit?usp=sharing&amp;ouid=114975435890089451958&amp;rtpof=true&amp;sd=true">Terms of Use</a> |
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
+	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/1cmYDTM4ZW_iRqg6owmckbDVIh2thADaDZyGy_n6EQhY/edit?usp=sharing" target="_blank" rel="noreferrer">2257 Exempt</a>
 
-      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
+	<a class="canvas-web-footer-link" href="https://www.hooligapps.com/contact-us?game=Nudus&amp;report=1" target="_blank" rel="noreferrer">Report Content</a> |
 
-        var meta = document.createElement('meta');
-        meta.name = 'viewport';
-        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
-        document.getElementsByTagName('head')[0].appendChild(meta);
-        container.className = "unity-mobile";
-        canvas.className = "unity-mobile";
+	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/1OKYFH_XZUcWTjeucU9j3UXtlE1tbyP9OIF5pXOUp5wo/edit?usp=sharing" target="_blank" rel="noreferrer">Cookies Policy</a> |
 
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
+      	<a class="canvas-web-footer-link" href="https://docs.google.com/document/d/1xamUq7dfrJHR39pdH0GEWPP1msd4TuIdAG2PTF_YGGg/edit?usp=sharing" target="_blank" rel="noreferrer">EULA</a> |
+        
+      <div class="canvas-web-footer-text">
+        This website is operated by Flushee LTD (Irodi Attikou, 8A, Lakatamia, 2332, Nicosia, Cyprus)
+      </div>
+      <a class="canvas-web-footer-link" href="https://epoch.com" target="_blank" rel="noreferrer">EPOCH.COM</a>,
+      <a class="canvas-web-footer-link" href="https://www.hooligapps.com" target="_blank" rel="noreferrer">HOOLIGAPPS.COM</a>
+      are our authorized sales agents for access to pussy-island.com.
+    </div>
+  </div>
+
+<script src="https://cdn.hooli.games/sdk/1.2.0/hooligapps.js"></script>
 
 
-      } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
+  <script>  
+  let gameInstance;
+  const canvas = document.querySelector("#unity-canvas");
+  const loading = document.querySelector("#unity-loading");
+  const loadingStatus = document.querySelector("#loading-status");
+  const loadingPercent = document.querySelector("#loading-percent");
+  const loadingProgressbar = document.querySelector("#loading-progressbar");
+  const loadingFill = document.querySelector("#loading-fill");
+  const fullscreenButton = document.querySelector("#unity-fullscreen-button");
+  const unityContainer = document.querySelector("#unity-container");
+  const unityWrapper = document.querySelector(".unity-wrapper");
 
-        canvas.style.width = "100%";
-        canvas.style.height = "100%";
-      }
+  function fitFrameAndFullscreenButton() {
+    const width = unityContainer.clientWidth;
+    const style = getComputedStyle(unityContainer);
+    const frameTop = parseFloat(style.getPropertyValue("--frame-top"));
+    const minInset = parseFloat(style.getPropertyValue("--frame-min-inset-x"));
+    const buttonGap = parseFloat(style.getPropertyValue("--fullscreen-gap"));
+    const bottomGap = parseFloat(style.getPropertyValue("--frame-bottom-gap"));
+    const buttonHeight = parseFloat(getComputedStyle(fullscreenButton).height);
+    const [aspectWidth, aspectHeight] = getComputedStyle(unityWrapper).aspectRatio.split("/").map(Number);
+    const availableHeight = window.innerHeight - unityContainer.getBoundingClientRect().top;
+    const maxFrameHeight = Math.max(0, availableHeight - frameTop - buttonGap - buttonHeight - bottomGap);
+    const inset = Math.min(width / 2, Math.max(minInset, (width - maxFrameHeight * aspectWidth / aspectHeight) / 2));
+    const frameHeight = Math.max(0, width - 2 * inset) * aspectHeight / aspectWidth;
 
-      canvas.style.background = "url('" + buildUrl + "/PI_restore_hooli.jpg') center / cover";
-      loadingBar.style.display = "block";
+    unityContainer.style.setProperty("--frame-inset-x", inset + "px");
+    fullscreenButton.style.top = (frameTop + frameHeight + buttonGap) + "px";
+  }
 
-      var script = document.createElement("script");
-      script.src = loaderUrl;
-      script.onload = () => {
-        createUnityInstance(canvas, config, (progress) => {
-          progressBarFull.style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-			  gameInstance = unityInstance;
-                loadingBar.style.display = "none";
-                //fullscreenButton.onclick = () => {
-                //  unityInstance.SetFullscreen(1);
-                //};
-              }).catch((message) => {
-                alert(message);
-              });
-            };
+  function showLoadingError(message) {
+    loadingStatus.textContent = "Loading failed. Please refresh the page.";
+    loadingPercent.textContent = "";
+    console.error(message);
+  }
 
-      document.body.appendChild(script);
+  const buildUrl = "Build";
+  const loaderUrl = buildUrl + "/PI_restore_hooli.loader.js";
 
-    </script>
-  </body>
+  const config = {
+    dataUrl: buildUrl + "/PI_restore_hooli.data.unityweb",
+    frameworkUrl: buildUrl + "/PI_restore_hooli.framework.js.unityweb",
+    codeUrl: buildUrl + "/PI_restore_hooli.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Bulkagames",
+    productName: "PussyIsland",
+    productVersion: "4.2.0",
+    matchWebGLToCanvasSize: true
+};
+
+  async function startGame() {
+    const portal = true; // window.self !== window.top;
+    console.log("[Hooligaps2] HApps.init starting");
+    window.xOffersPortalOrigin = 'https://hooli.games';
+    await HApps.init({
+      platformOrigin: 'https://hooli.games',     // https://hooli.games in production
+      ssoLoginUrl: 'https://webhooks-hoolipay-lb-1.prd.balancy.dev/v2/hoolipay/portal/0ec15e10-88c4-11f0-bf25-1fec53a055ba/2/sign',
+      isPortal: portal
+    });
+    console.log("[Hooligaps2] HApps.init completed");
+
+    const script = document.createElement("script");
+    script.src = loaderUrl;
+    script.onload = () => {
+      createUnityInstance(canvas, config, (progress) => {
+        const percent = Math.round(Math.max(0, Math.min(1, progress)) * 100);
+        loadingFill.style.width = percent + "%";
+        loadingPercent.textContent = percent + "%";
+        loadingProgressbar.setAttribute("aria-valuenow", percent);
+      })
+        .then((unityInstance) => {
+          gameInstance = unityInstance;
+          loading.classList.add("is-hidden");
+          loading.addEventListener("transitionend", () => loading.remove(), { once: true });
+          fullscreenButton.hidden = false;
+		  HApps.unity.attach({ gameInstance: unityInstance, objectName: 'HAppsJSBridge', methodName: 'OnMessage' });
+        })
+        .catch(showLoadingError);
+    };
+    script.onerror = () => showLoadingError("Unity loader script could not be loaded.");
+    document.body.appendChild(script);
+
+    fullscreenButton.addEventListener("click", () => {
+      if (gameInstance) gameInstance.SetFullscreen(1);
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      const footer = document.querySelector(".canvas-web-footer-container");
+      footer.style.display = document.fullscreenElement || document.documentElement.classList.contains("is-embedded") ? "none" : "block";
+    });
+  }
+
+  fitFrameAndFullscreenButton();
+  window.addEventListener("resize", fitFrameAndFullscreenButton);
+  startGame().catch(showLoadingError);
+</script>
+</body>
 </html>
